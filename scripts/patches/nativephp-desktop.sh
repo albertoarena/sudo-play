@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# Rebuilds patches/nativephp-desktop-php-server-restart.patch from the edited
-# files in vendor/. See docs/DECISIONS.md, 2026-10-22.
+# Rebuilds patches/nativephp-desktop-electron-log.patch from the edited
+# files in vendor/. See docs/DECISIONS.md, 2026-10-22 and 2026-12-30.
 #
 # The patch only touches resources/electron/electron-plugin/dist, the compiled JS
 # the build ships. To change it:
@@ -22,7 +22,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 package="nativephp/desktop"
 subdir="resources/electron/electron-plugin/dist"
-patch="patches/nativephp-desktop-php-server-restart.patch"
+patch="patches/nativephp-desktop-electron-log.patch"
 vendor_dist="$root/vendor/$package/$subdir"
 
 cd "$root"

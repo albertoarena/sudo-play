@@ -95,7 +95,7 @@
         },
         "patches": {
             "nativephp/desktop": {
-                "Restart the PHP server when it exits, and copy the Electron console to storage/logs/electron.log": "patches/nativephp-desktop-php-server-restart.patch"
+                "Copy the Electron console to storage/logs/electron.log": "patches/nativephp-desktop-electron-log.patch"
             }
         }
     },
