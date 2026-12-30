@@ -1,0 +1,44 @@
+version: 2
+updates:
+  # The actions in the workflows. They are pinned to a major tag, so this
+  # mostly opens a pull request when a new major comes out.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+
+  # Composer dependencies, runtime and dev. Minor and patch bumps come in one
+  # pull request; a major opens on its own.
+  # nativephp/desktop carries a patch (patches/). composer-patches applies it
+  # on install, so CI fails if a new version no longer takes it. Then the
+  # patch is rebuilt as AGENTS.md describes, never edited by hand.
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      composer-minor-patch:
+        update-types:
+          - minor
+          - patch
+
+  # npm dependencies: the Vue front end, Vite and the test tools.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      npm-minor-patch:
+        update-types:
+          - minor
+          - patch
