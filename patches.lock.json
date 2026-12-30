@@ -1,12 +1,12 @@
 {
-    "_hash": "dfe40a61f6ef2d2ae9514456e36b9d896ee56e859e282a9d345ba3db1841b581",
+    "_hash": "43e0ca6eafaf411d67b215dcce7e71d8a5f20bc75dca1d0be97b9a9bb76ff934",
     "patches": {
         "nativephp/desktop": [
             {
                 "package": "nativephp/desktop",
-                "description": "Restart the PHP server when it exits, and copy the Electron console to storage/logs/electron.log",
-                "url": "patches/nativephp-desktop-php-server-restart.patch",
-                "sha256": "be87381320126bec8fb94bf8cb648add0ff92ff8ce96c95b240a7baa11efeabc",
+                "description": "Copy the Electron console to storage/logs/electron.log",
+                "url": "patches/nativephp-desktop-electron-log.patch",
+                "sha256": "e879cf232ca254bb8f0ec1e01360e33273b546034d2a51124522da8e8ba39bbe",
                 "depth": 1,
                 "extra": {
                     "provenance": "root"
