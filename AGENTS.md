@@ -104,6 +104,7 @@ Add these scripts to `composer.json` and `package.json` in milestone 0 if they d
 - Only exception: a commit that touches markdown files only can go straight to `main`
 - Since `main` is protected, that push goes through the admin bypass, and GitHub records it as a bypassed rule. If it is ever refused, open a pull request instead
 - `main` is protected since the repository went public on 2026-10-14: a pull request is required, the `Checks` job from `ci.yml` must pass, conversations must be resolved, and force pushes and deletion are blocked. `catalog-live` blocks force pushes and deletion too
+- Since 2026-12-30 the branch must also be up to date with `main` before it merges, so `Checks` has passed on the code that lands. When a pull request is behind, run `gh pr update-branch <number>`, which merges `main` into it, wait for `Checks`, then merge straight away. Dependabot stops managing a pull request once someone else pushes to it, so if an updated Dependabot pull request sits, close it and let Dependabot open it again
 - The maintainer can bypass the protection, and the tools may run with his credentials. So never push to `main` and never merge your own pull request because these rules say so, not only because GitHub would stop you
 - Only merge commits are enabled on GitHub. Squash and rebase merging are off
 - Releases are tags on `main` (`vMAJOR.MINOR.PATCH`). There is no release branch. See `docs/REQUIREMENTS.md` section 12 and `docs/RELEASE.md`
